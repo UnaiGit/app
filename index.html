@@ -1,0 +1,135 @@
+<!doctype html>
+<!--
+HOW TO CUSTOMIZE
+- Open app.js and edit the CONFIG object at the top:
+  - herName
+  - emotionLabels
+  - letter text
+  - WhatsApp message template
+- Open index.html in any browser. No build steps required.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Panda Anniversary Game</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <a class="reset" href="#" aria-label="Reiniciar">Reset</a>
+      <section id="screen-intro" class="screen active intro" aria-hidden="false">
+        <div class="panel intro-panel">
+          <div class="intro-card">
+            <div class="panda-window" aria-hidden="true">
+              <img class="panda-image" src="panda.png" alt="Panda" />
+            </div>
+            <h1 id="intro-headline">👀 ¿Quieres ser mi cita de aniversario?</h1>
+            <div class="button-area" id="button-area">
+              <button id="yes-btn" class="btn primary" aria-label="Decir sí">
+                SÍ <span class="btn-heart" aria-hidden="true">❤</span>
+              </button>
+              <button id="no-btn" class="btn ghost" aria-label="Decir no">NO</button>
+            </div>
+            <div id="caption" class="caption">↗ Uy, casi 😈</div>
+          </div>
+          <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="screen-game" class="screen game" aria-hidden="true">
+        <div class="panel game-panel">
+          <div class="hud">
+            <div class="hud-left">
+              <div class="hud-line">
+                <span>Corazones: <span id="heart-count">0</span>/<span id="heart-target">10</span></span>
+                <span class="hud-heart" aria-hidden="true"></span>
+              </div>
+              <div class="progress"><div id="progress-bar" class="progress-bar"></div></div>
+            </div>
+            <button id="help-btn" class="help-btn" aria-label="Ayuda">?</button>
+          </div>
+          <div class="play-area" id="play-area">
+            <canvas id="game-canvas" aria-label="Heart rain game"></canvas>
+            <div id="flash" class="flash"></div>
+            <div id="drag-hint" class="drag-hint">Arrastra para mover</div>
+          </div>
+          <div class="game-bottom">
+            <div id="game-message" class="game-message"></div>
+            <div id="message-list" class="message-list hidden"></div>
+            <button id="unlock-btn" class="btn primary unlock hidden">
+              Desbloquear la sorpresa →
+            </button>
+          </div>
+        </div>
+        <div id="controls-overlay" class="overlay hidden" role="dialog" aria-modal="true">
+          <div class="overlay-card">
+            <h3>Cómo jugar</h3>
+            <p>Arrastra el panda para atrapar corazones ❤️</p>
+            <p>Evita los corazones rotos 💔 o reinicia.</p>
+            <button id="close-overlay" class="btn ghost small">Entendido</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-final" class="screen final" aria-hidden="true">
+        <div class="panel final-panel">
+          <div class="letter-card">
+            <h2 id="letter-title"></h2>
+            <p id="letter-body"></p>
+            <p id="signature"></p>
+            <button id="reveal-btn" class="btn primary">Revelar sorpresa 🎁</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-choose" class="screen choose" aria-hidden="true">
+        <div class="panel choose-panel">
+          <div class="choose-card">
+            <img class="choose-image" src="together.png" alt="Nosotros" />
+            <h2>Elige una emoción para desbloquear tu sorpresa</h2>
+            <p class="choose-sub">Son 3 planes distintos. Elije uno y será nuestra aventura</p>
+            <div class="choice-list" role="list">
+              <button class="choice-card" data-emotion="REÍR" role="listitem">
+                <span class="choice-emoji">😂</span>
+                <span class="choice-title">REÍR</span>
+                <span class="choice-subtitle">Caos y risas.</span>
+              </button>
+              <button class="choice-card" data-emotion="AMOR" role="listitem">
+                <span class="choice-emoji">❤️</span>
+                <span class="choice-title">AMOR</span>
+                <span class="choice-subtitle">Modo corazón.</span>
+              </button>
+              <button class="choice-card" data-emotion="COMPARTIR" role="listitem">
+                <span class="choice-emoji">🫶</span>
+                <span class="choice-title">COMPARTIR</span>
+                <span class="choice-subtitle">Crear entre nosotros.</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-code" class="screen code" aria-hidden="true">
+        <div class="panel code-panel">
+          <div class="code-card">
+            <img class="code-image" src="cat.png" alt="Gato" />
+            <h2>Perfecto. Ahora envíame este código por WhatsApp.</h2>
+            <div class="code-pill" id="secret-code">PANDA-XXXXXX</div>
+            <div class="code-actions">
+              <button id="copy-code" class="btn ghost small">Copiar código</button>
+              <button id="send-whatsapp" class="btn primary">Enviar por WhatsApp</button>
+            </div>
+            <p class="code-note">No hagas trampa. El gato lo sabrá.</p>
+            <div id="copy-fallback" class="copy-fallback" hidden>
+              <label>Si no puedes copiar, selecciona este texto:</label>
+              <input id="fallback-input" readonly />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
